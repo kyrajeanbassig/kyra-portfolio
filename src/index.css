@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light mode palette — deeper & richer, less washed out */
+  --color-bg: #f3edff;
+  --color-surface: #ffffff;
+  --color-surface-deep: #ddd0fb;
+  --color-surface-pink: #ffe3f0;
+  --color-ink: #1a0a2e;
+  --color-muted: #5d4d80;
+  --color-violet: #7c3aed;
+  --color-violet-light: #a78bfa;
+  --color-violet-deep: #5b21b6;
+  --color-rose: #f43f8e;
+  --color-rose-light: #fb7bb8;
+  --color-gold: #f59e0b;
+  --color-terminal: #0f0a1e;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* ── Dark mode ── */
+.dark body,
+body.dark {
+  --color-bg: #0f0a1e;
+  --color-surface: #1a1030;
+  --color-surface-deep: #241540;
+  --color-surface-pink: #1e0a1e;
+  --color-ink: #f0eaff;
+  --color-muted: #b09dc8;
+}
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed 0%, #f43f8e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #f43f8e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Shimmer button ── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.btn-shimmer {
+  background: linear-gradient(90deg, #7c3aed, #f43f8e, #7c3aed);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-shimmer:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-shimmer:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ── Float animation ── */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+.float-delay {
+  animation: float 3s ease-in-out 1.5s infinite;
+}
+
+/* ── Pop-in entrance animation ── */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pop-in-1 {
+  animation-delay: 0.05s;
+}
+.pop-in-2 {
+  animation-delay: 0.12s;
+}
+.pop-in-3 {
+  animation-delay: 0.19s;
+}
+.pop-in-4 {
+  animation-delay: 0.26s;
+}
+.pop-in-5 {
+  animation-delay: 0.33s;
+}
+
+/* ── Page (tab) transition ── */
+@keyframes page-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-in {
+  animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Scroll-reveal (used with IntersectionObserver toggling .is-visible) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Glow effect ── */
+.glow-violet {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+}
+.glow-rose {
+  box-shadow: 0 0 30px rgba(244, 63, 142, 0.3);
+}
+
+/* ── Section gradient backgrounds ── */
+.section-hero {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(124, 58, 237, 0.16) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(244, 63, 142, 0.12) 0%,
+      transparent 60%
+    );
+}
+
+.section-skills {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(244, 63, 142, 0.1) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(124, 58, 237, 0.08) 0%,
+      transparent 60%
+    );
+}
+
+.section-experience {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(124, 58, 237, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+/* ── Grid noise texture overlay ── */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Tag pill ── */
+.tag-violet {
+  background: rgba(124, 58, 237, 0.1);
+  color: #7c3aed;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.tag-rose {
+  background: rgba(244, 63, 142, 0.1);
+  color: #f43f8e;
+  border: 1px solid rgba(244, 63, 142, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.tag-violet:hover,
+.tag-rose:hover {
+  transform: translateY(-2px);
+}
+
+.dark .tag-violet {
+  background: rgba(124, 58, 237, 0.2);
+  color: #c4b5fd;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.dark .tag-rose {
+  background: rgba(244, 63, 142, 0.2);
+  color: #fb7bb8;
+  border-color: rgba(244, 63, 142, 0.3);
+}
+
+/* ── Respect reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .float-delay,
+  .btn-shimmer,
+  .pop-in,
+  .page-in {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
