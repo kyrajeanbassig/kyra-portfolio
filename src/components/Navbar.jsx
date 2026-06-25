@@ -11,7 +11,7 @@ const links = [
 ];
 
 export default function Navbar({ activeTab, onNavigate }) {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,7 +41,6 @@ export default function Navbar({ activeTab, onNavigate }) {
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
         <button
           onClick={() => handleNavigate("home")}
           className="font-display text-xl font-bold transition-transform hover:scale-105"
@@ -50,7 +49,6 @@ export default function Navbar({ activeTab, onNavigate }) {
           <span className="text-[var(--color-ink)]">.dev</span>
         </button>
 
-        {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-1 text-sm bg-[var(--color-surface)] border border-[var(--color-surface-deep)] rounded-full p-1.5">
           {links.map((link) => {
             const isActive = activeTab === link.key;
@@ -79,7 +77,6 @@ export default function Navbar({ activeTab, onNavigate }) {
           })}
         </ul>
 
-        {/* Actions */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => setDark(!dark)}
@@ -105,7 +102,6 @@ export default function Navbar({ activeTab, onNavigate }) {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden bg-white dark:bg-[#0f0a1e] border-t border-[#e4d6ff] dark:border-white/5 px-6 py-4 space-y-2 pop-in">
           {links.map((link) => {

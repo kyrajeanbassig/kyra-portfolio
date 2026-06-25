@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { Send, Mail, ExternalLink, CheckCircle2, XCircle } from "lucide-react";
+import { fadeUp, staggerContainer } from "../motion";
 
 export default function Contact() {
   const form = useRef();
@@ -29,29 +31,45 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative px-6 py-24 overflow-hidden">
-      {/* Big gradient blobs */}
       <div className="absolute -top-20 -left-20 w-96 h-96 bg-violet/15 rounded-full blur-[120px] -z-10" />
       <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-rose/15 rounded-full blur-[120px] -z-10" />
 
       <div className="max-w-2xl mx-auto">
-        {/* Heading */}
-        <div className="text-center mb-12 pop-in">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-rose)] mb-3">
-             Let's connect
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-[var(--color-ink)] leading-tight">
+        <motion.div
+          className="text-center mb-12"
+          variants={staggerContainer(0.08)}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.p
+            variants={fadeUp}
+            className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-rose)] mb-3"
+          >
+            Let's connect
+          </motion.p>
+          <motion.h2
+            variants={fadeUp}
+            className="font-display text-4xl md:text-5xl font-bold text-[var(--color-ink)] leading-tight"
+          >
             Let's build something{" "}
             <span className="gradient-text">together.</span>
-          </h2>
-          <p className="text-[var(--color-muted)] mt-4 text-lg">
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            className="text-[var(--color-muted)] mt-4 text-lg"
+          >
             I'm looking for a junior developer or IT role — send me a message
             and I'll get back to you within 24 hours.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        {/* Form card */}
-        <div className="relative rounded-3xl overflow-hidden pop-in pop-in-1">
-          {/* Gradient border */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          transition={{ delay: 0.15 }}
+          className="relative rounded-3xl overflow-hidden"
+        >
           <div className="absolute inset-0 bg-gradient-to-br from-violet via-rose to-gold p-px rounded-3xl">
             <div className="w-full h-full rounded-3xl bg-[var(--color-bg)]" />
           </div>
@@ -98,30 +116,45 @@ export default function Contact() {
                 />
               </div>
 
-              <button
+              <motion.button
                 type="submit"
                 disabled={status === "sending"}
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98, y: 0 }}
                 className="w-full btn-shimmer text-white font-semibold px-6 py-4 rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-violet/25 text-sm"
               >
                 <Send size={16} />
                 {status === "sending" ? "Sending..." : "Send message"}
-              </button>
+              </motion.button>
 
-              {status === "sent" && (
-                <p className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 text-sm font-mono pop-in">
-                  <CheckCircle2 size={16} />
-                  Message sent — thanks for reaching out!
-                </p>
-              )}
-              {status === "error" && (
-                <p className="flex items-center justify-center gap-2 text-rose text-sm font-mono pop-in">
-                  <XCircle size={16} />
-                  Something went wrong — email me directly instead.
-                </p>
-              )}
+              <AnimatePresence mode="wait">
+                {status === "sent" && (
+                  <motion.p
+                    key="sent"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 text-sm font-mono"
+                  >
+                    <CheckCircle2 size={16} />
+                    Message sent — thanks for reaching out!
+                  </motion.p>
+                )}
+                {status === "error" && (
+                  <motion.p
+                    key="error"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    className="flex items-center justify-center gap-2 text-rose text-sm font-mono"
+                  >
+                    <XCircle size={16} />
+                    Something went wrong — email me directly instead.
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </form>
 
-            {/* Direct links */}
             <div className="mt-8 pt-6 border-t border-[var(--color-surface-deep)] flex flex-wrap justify-center gap-6">
               <a
                 href="mailto:kyrajean64@gmail.com"
@@ -141,7 +174,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

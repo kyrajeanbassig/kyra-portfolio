@@ -1,3 +1,6 @@
+import { motion } from "framer-motion";
+import { fadeUp, fadeUpSmall, staggerContainer, viewportOnce } from "../motion";
+
 const commits = [
   {
     hash: "a3f9c2e",
@@ -50,21 +53,44 @@ export default function Experience() {
   return (
     <section id="experience" className="section-experience relative px-6 py-28">
       <div className="max-w-3xl mx-auto">
-        <p className="font-mono text-sm uppercase tracking-[0.2em] text-[var(--color-rose)] mb-4 pop-in">
-           Experience
-        </p>
-        <h2 className="font-display text-4xl md:text-5xl font-bold text-[var(--color-ink)] mb-3 leading-tight pop-in pop-in-1">
-          <span className="gradient-text">4 months</span> of real work.
-        </h2>
-        <p className="text-[var(--color-muted)] text-xl mb-1 pop-in pop-in-2">
-          Web Development Intern — ViewQwest Philippines, Inc.
-        </p>
-        <p className="font-mono text-sm text-[var(--color-violet)] mb-14 pop-in pop-in-2">
-          Jan 2026 – Apr 2026 · Malolos, Bulacan
-        </p>
+        <motion.div
+          variants={staggerContainer(0.08)}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.p
+            variants={fadeUp}
+            className="font-mono text-sm uppercase tracking-[0.2em] text-[var(--color-rose)] mb-4"
+          >
+            Experience
+          </motion.p>
+          <motion.h2
+            variants={fadeUp}
+            className="font-display text-4xl md:text-5xl font-bold text-[var(--color-ink)] mb-3 leading-tight"
+          >
+            <span className="gradient-text">4 months</span> of real work.
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            className="text-[var(--color-muted)] text-xl mb-1"
+          >
+            Web Development Intern — ViewQwest Philippines, Inc.
+          </motion.p>
+          <motion.p
+            variants={fadeUp}
+            className="font-mono text-sm text-[var(--color-violet)] mb-14"
+          >
+            Jan 2026 – Apr 2026 · Malolos, Bulacan
+          </motion.p>
+        </motion.div>
 
-        <div className="rounded-2xl overflow-hidden border border-violet/20 shadow-2xl shadow-violet/10 pop-in pop-in-3">
-          {/* Terminal bar */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="rounded-2xl overflow-hidden border border-violet/20 shadow-2xl shadow-violet/10"
+        >
           <div className="bg-[#1a1030] px-6 py-4 flex items-center gap-2 border-b border-white/5">
             <span className="w-3.5 h-3.5 rounded-full bg-rose/70" />
             <span className="w-3.5 h-3.5 rounded-full bg-gold/70" />
@@ -74,10 +100,18 @@ export default function Experience() {
             </span>
           </div>
 
-          <div className="bg-[#120d24] px-7 py-7 space-y-6">
+          <motion.div
+            className="bg-[#120d24] px-7 py-7 space-y-6"
+            variants={staggerContainer(0.06)}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewportOnce}
+          >
             {commits.map((commit, i) => (
-              <div
+              <motion.div
                 key={commit.hash}
+                variants={fadeUpSmall}
+                whileHover={{ x: 4 }}
                 className="group flex gap-5 items-start hover:bg-white/5 rounded-xl p-2 -mx-2 transition-colors duration-200"
               >
                 <div className="flex flex-col items-center pt-1.5 shrink-0">
@@ -102,13 +136,18 @@ export default function Experience() {
                   </p>
                   <p className="text-white/40 text-sm mt-1">{commit.detail}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* Education */}
-        <div className="mt-10 rounded-2xl p-7 bg-[var(--color-surface)] border border-[var(--color-surface-deep)] shadow-sm pop-in pop-in-4">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-10 rounded-2xl p-7 bg-[var(--color-surface)] border border-[var(--color-surface-deep)] shadow-sm"
+        >
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] mb-5">
             Education
           </p>
@@ -143,7 +182,7 @@ export default function Experience() {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

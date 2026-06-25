@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Light mode palette — deeper & richer, less washed out */
+  /* Palette — unchanged from original, just used more deliberately */
   --color-bg: #f3edff;
   --color-surface: #ffffff;
   --color-surface-deep: #ddd0fb;
@@ -21,7 +21,6 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-/* ── Base ── */
 *,
 *::before,
 *::after {
@@ -41,7 +40,6 @@ body {
     color 0.3s;
 }
 
-/* ── Dark mode ── */
 .dark body,
 body.dark {
   --color-bg: #0f0a1e;
@@ -52,7 +50,17 @@ body.dark {
   --color-muted: #b09dc8;
 }
 
-/* ── Gradient text utility ── */
+::selection {
+  background: rgba(124, 58, 237, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Gradient text ── */
 .gradient-text {
   background: linear-gradient(135deg, #7c3aed 0%, #f43f8e 100%);
   -webkit-background-clip: text;
@@ -65,6 +73,117 @@ body.dark {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* ── Glass card (used sparingly now) ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(26, 16, 48, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Scroll-snap rail (Skills + Projects signature) ──
+   Gap tightened from 1.25rem to 0.75rem: a wide gap let the flat
+   page background (--color-bg) show through as a hard dark strip
+   between cards, especially in dark mode where --color-bg is much
+   darker than --color-surface. The tighter gap reads as spacing
+   between cards instead of a visible seam/line. ── */
+.snap-rail {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.25rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-violet) transparent;
+}
+
+.snap-rail::-webkit-scrollbar {
+  height: 6px;
+}
+.snap-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+.snap-rail::-webkit-scrollbar-thumb {
+  background: var(--color-surface-deep);
+  border-radius: 999px;
+}
+.snap-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--color-violet-light);
+}
+
+.snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.rail-wrap {
+  position: relative;
+}
+
+/* ── Skill card depth + carousel nav arrows (polish pass) ──
+   Soft layered shadow replaces the flat Tailwind shadow-sm/shadow-xl
+   jump, and eases in/out smoothly instead of snapping instantly. ── */
+.skill-card {
+  box-shadow:
+    0 1px 2px rgba(26, 10, 46, 0.04),
+    0 8px 24px -8px rgba(124, 58, 237, 0.08);
+  transition:
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-card:hover {
+  box-shadow:
+    0 4px 12px rgba(26, 10, 46, 0.06),
+    0 24px 48px -16px rgba(124, 58, 237, 0.18);
+}
+
+.dark .skill-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 24px -8px rgba(0, 0, 0, 0.4);
+}
+
+.dark .skill-card:hover {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 24px 48px -16px rgba(124, 58, 237, 0.25);
+}
+
+.nav-arrow {
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.1);
+}
+.nav-arrow:hover {
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.18);
+}
+
+/* ── Build-thread spine (signature element) ── */
+.thread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-violet);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  flex-shrink: 0;
+}
+
+.thread-line {
+  width: 1px;
+  flex: 1;
+  background: var(--color-surface-deep);
 }
 
 /* ── Shimmer button ── */
@@ -80,8 +199,10 @@ body.dark {
 .btn-shimmer {
   background: linear-gradient(90deg, #7c3aed, #f43f8e, #7c3aed);
   background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: shimmer 4s linear infinite;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-shimmer:hover {
@@ -92,7 +213,7 @@ body.dark {
   transform: translateY(0) scale(0.98);
 }
 
-/* ── Float animation ── */
+/* ── Float ── */
 @keyframes float {
   0%,
   100% {
@@ -104,50 +225,14 @@ body.dark {
 }
 
 .float {
-  animation: float 3s ease-in-out infinite;
+  animation: float 4s ease-in-out infinite;
 }
 .float-delay {
-  animation: float 3s ease-in-out 1.5s infinite;
+  animation: float 4s ease-in-out 1.6s infinite;
 }
 
-/* ── Pop-in entrance animation ── */
-@keyframes pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.92) translateY(16px);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.02) translateY(-2px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.pop-in {
-  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.pop-in-1 {
-  animation-delay: 0.05s;
-}
-.pop-in-2 {
-  animation-delay: 0.12s;
-}
-.pop-in-3 {
-  animation-delay: 0.19s;
-}
-.pop-in-4 {
-  animation-delay: 0.26s;
-}
-.pop-in-5 {
-  animation-delay: 0.33s;
-}
-
-/* ── Page (tab) transition ── */
-@keyframes page-in {
+/* ── Entrance animation — calmer, no overscale bounce ── */
+@keyframes rise-in {
   0% {
     opacity: 0;
     transform: translateY(14px);
@@ -158,24 +243,33 @@ body.dark {
   }
 }
 
-.page-in {
-  animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+.pop-in {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ── Scroll-reveal (used with IntersectionObserver toggling .is-visible) ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+.pop-in-1 {
+  animation-delay: 0.06s;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.pop-in-2 {
+  animation-delay: 0.13s;
+}
+.pop-in-3 {
+  animation-delay: 0.2s;
+}
+.pop-in-4 {
+  animation-delay: 0.27s;
+}
+.pop-in-5 {
+  animation-delay: 0.34s;
 }
 
-/* ── Glow effect ── */
+/* ── Page (tab) transition is now handled by Framer Motion's
+   AnimatePresence in App.jsx — see src/motion.js ── */
+
+/* ── Scroll-reveal is now handled by Framer Motion's whileInView
+   across components — see src/motion.js ── */
+
+/* ── Glow ── */
 .glow-violet {
   box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
 }
@@ -183,7 +277,7 @@ body.dark {
   box-shadow: 0 0 30px rgba(244, 63, 142, 0.3);
 }
 
-/* ── Section gradient backgrounds ── */
+/* ── Section gradient washes ── */
 .section-hero {
   background:
     radial-gradient(
@@ -202,12 +296,12 @@ body.dark {
   background:
     radial-gradient(
       ellipse at top left,
-      rgba(244, 63, 142, 0.1) 0%,
+      rgba(244, 63, 142, 0.08) 0%,
       transparent 60%
     ),
     radial-gradient(
       ellipse at bottom right,
-      rgba(124, 58, 237, 0.08) 0%,
+      rgba(124, 58, 237, 0.07) 0%,
       transparent 60%
     );
 }
@@ -221,17 +315,7 @@ body.dark {
   );
 }
 
-/* ── Grid noise texture overlay ── */
-.noise::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ── Tag pill ── */
+/* ── Tag pills ── */
 .tag-violet {
   background: rgba(124, 58, 237, 0.1);
   color: #7c3aed;
@@ -263,18 +347,38 @@ body.dark {
   border-color: rgba(244, 63, 142, 0.3);
 }
 
-/* ── Respect reduced motion ── */
+/* ── Marquee (tools strip) ── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Reduced motion ──
+   Framer Motion components respect prefers-reduced-motion automatically
+   via the useReducedMotion hook pattern; this covers the remaining
+   plain-CSS animations (float badges via Tailwind class, shimmer button,
+   marquee, and the Navbar mobile menu pop-in). ── */
 @media (prefers-reduced-motion: reduce) {
   .float,
   .float-delay,
   .btn-shimmer,
   .pop-in,
-  .page-in {
+  .marquee-track {
     animation: none !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  html {
+    scroll-behavior: auto;
   }
 }
